@@ -9,7 +9,7 @@ export default [
 		languageOptions: { globals: globals.browser },
 	},
 	{
-		files: ['scripts/**/*.js', '*.config.js'],
+		files: ['scripts/**/*.mjs', '*.config.js'],
 		languageOptions: { globals: globals.node },
 	},
 ];

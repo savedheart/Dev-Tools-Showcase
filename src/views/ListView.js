@@ -43,6 +43,7 @@ export class ListView {
 			link.className = 'tool-card__link button button--primary';
 			link.href = `#/item/${tool.id}`;
 			link.textContent = 'Open';
+			link.dataset.i18n = 'tool.open';
 			link.setAttribute('aria-label', `Open ${tool.title}`);
 
 			card.append(title, description, link);
