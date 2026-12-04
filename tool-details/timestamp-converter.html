@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Timestamp Converter | DevTools</title>
-    <meta name="description" content="Convert Unix timestamps to dates and dates to Unix timestamps.">
-    <link rel="stylesheet" href="/src/scss/main.scss">
+    <title data-i18n="page.timestamp">Timestamp Converter | DevTools</title>
+    <meta name="description" content="Convert Unix timestamps to dates and dates to Unix timestamps." data-i18n-content="meta.timestamp">
+    <link rel="stylesheet" href="../src/scss/main.scss">
 </head>
 <body>
     <a class="skip-link" href="#main" data-i18n="accessibility.skip">
@@ -27,18 +27,18 @@
 
             <form class="timestamp-converter" id="timestamp-form">
                 <fieldset class="timestamp-converter__mode">
-                    <legend class="timestamp-converter__label">
+                    <legend class="timestamp-converter__label" data-i18n="timestamp.mode">
                         Conversion Mode
                     </legend>
 
                     <label class="timestamp-converter__option">
                         <input type="radio" name="mode" value="timestamp-to-date" checked>
-                        Timestamp to Date
+                        <span data-i18n="timestamp.toDate">Timestamp to Date</span>
                     </label>
 
                     <label class="timestamp-converter__option">
                         <input type="radio" name="mode" value="date-to-timestamp">
-                        Date to Timestamp
+                        <span data-i18n="timestamp.fromDate">Date to Timestamp</span>
                     </label>
                 </fieldset>
 
@@ -52,7 +52,7 @@
                             type="number"
                             id="timestamp-input"
                             name="timestamp"
-                            placeholder="Enter Unix timestamp..."
+                            placeholder="Enter Unix timestamp..." data-i18n-placeholder="timestamp.inputPlaceholder"
                             step="1"
                     >
                 </div>
@@ -93,6 +93,8 @@
                     <output
                             class="timestamp-converter__result"
                             id="timestamp-result"
+                            data-placeholder="Conversion result..."
+                            data-i18n-data-placeholder="timestamp.resultPlaceholder"
                             for="timestamp-input date-input">
                     </output>
                 </div>

@@ -116,7 +116,7 @@
     overflow-wrap: anywhere;
 
     &:empty::before {
-      content: 'Conversion result...';
+      content: attr(data-placeholder);
       color: $color-text-muted;
     }
   }
@@ -181,5 +181,20 @@
 
     font-family: monospace;
     overflow-wrap: anywhere;
+  }
+}
+
+.tool-details__content {
+  @include grid(1, space(3));
+  justify-items: start;
+  margin-top: space(6);
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: space(4);
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
   }
 }

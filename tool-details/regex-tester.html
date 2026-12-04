@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Regex Tester | DevTools</title>
-    <meta name="description" content="Test regular expressions and find matches in text.">
-    <link rel="stylesheet" href="/src/scss/main.scss">
+    <title data-i18n="page.regex">Regex Tester | DevTools</title>
+    <meta name="description" content="Test regular expressions and find matches in text." data-i18n-content="meta.regex">
+    <link rel="stylesheet" href="../src/scss/main.scss">
 </head>
 <body>
     <a class="skip-link" href="#main" data-i18n="accessibility.skip">
@@ -36,7 +36,7 @@
                             type="text"
                             id="regex-pattern"
                             name="pattern"
-                            placeholder="Enter regex pattern..."
+                            placeholder="Enter regex pattern..." data-i18n-placeholder="regex.patternPlaceholder"
                             spellcheck="false"
                             required
                     >
@@ -47,17 +47,17 @@
 
                     <label class="regex-tester__option">
                         <input type="checkbox" name="flags" value="g" checked>
-                        Global (g)
+                        <span data-i18n="regex.global">Global (g)</span>
                     </label>
 
                     <label class="regex-tester__option">
                         <input type="checkbox" name="flags" value="i">
-                        Ignore Case (i)
+                        <span data-i18n="regex.ignoreCase">Ignore Case (i)</span>
                     </label>
 
                     <label class="regex-tester__option">
                         <input type="checkbox" name="flags" value="m">
-                        Multiline (m)
+                        <span data-i18n="regex.multiline">Multiline (m)</span>
                     </label>
                 </fieldset>
 
@@ -70,7 +70,7 @@
                             class="regex-tester__textarea input"
                             id="regex-input"
                             name="text"
-                            placeholder="Enter text to test..."
+                            placeholder="Enter text to test..." data-i18n-placeholder="regex.inputPlaceholder"
                             rows="8"
                             spellcheck="false"
                     ></textarea>

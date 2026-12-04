@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About | DevTools</title>
-    <meta name="description" content="Learn more about DevTools, a collection of useful tools for developers.">
-    <link rel="stylesheet" href="/src/scss/main.scss">
+    <title data-i18n="page.about">About | DevTools</title>
+    <meta name="description" content="Learn more about DevTools, a collection of useful tools for developers." data-i18n-content="meta.about">
+    <link rel="stylesheet" href="./src/scss/main.scss">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="accessibility.skip">
@@ -60,6 +60,49 @@
             </p>
         </section>
 
+        <section class="about__section" aria-labelledby="suggestion-title">
+            <h2 class="about__subtitle" id="suggestion-title" data-i18n="about.suggestion.title">
+                Suggest a tool
+            </h2>
+
+            <form class="suggestion" id="suggestion-form" novalidate>
+                <div class="suggestion__field">
+                    <label for="suggestion-title-input" data-i18n="about.suggestion.toolName">
+                        Tool name
+                    </label>
+                    <input class="input" id="suggestion-title-input" name="title"
+                           required pattern=".*\S.*" maxlength="60"
+                           aria-describedby="suggestion-title-error">
+                    <p class="suggestion__error" id="suggestion-title-error"></p>
+                </div>
+
+                <div class="suggestion__field">
+                    <label for="suggestion-difficulty" data-i18n="about.suggestion.difficulty">
+                        Estimated difficulty (1–3)
+                    </label>
+                    <input class="input" id="suggestion-difficulty" name="difficulty"
+                           type="number" required min="1" max="3" step="1"
+                           aria-describedby="suggestion-difficulty-error">
+                    <p class="suggestion__error" id="suggestion-difficulty-error"></p>
+                </div>
+
+                <div class="suggestion__field">
+                    <label for="suggestion-description" data-i18n="about.suggestion.description">
+                        Description (10–300 characters)
+                    </label>
+                    <textarea class="input" id="suggestion-description" name="description"
+                              rows="4" required minlength="10" maxlength="300"
+                              aria-describedby="suggestion-description-error"></textarea>
+                    <p class="suggestion__error" id="suggestion-description-error"></p>
+                </div>
+
+                <button class="button button--primary" type="submit" data-i18n="about.suggestion.submit">
+                    Send suggestion
+                </button>
+                <p data-form-status role="status"></p>
+            </form>
+        </section>
+
         <a class="about__link" href="./tools.html" data-i18n="about.explore">
             Explore Tools
         </a>
@@ -67,5 +110,8 @@
 </main>
 
 <%- include('/footer.ejs') %>
+
+<script type="module" src="./src/about.js"></script>
+
 </body>
 </html>

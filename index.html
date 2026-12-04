@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Home | DevTools</title>
-    <meta name="description" content="Simple developer tools for everyday tasks." />
-    <link rel="stylesheet" href="/src/scss/main.scss">
+    <title data-i18n="page.home">Home | DevTools</title>
+    <meta name="description" content="Simple developer tools for everyday tasks." data-i18n-content="meta.home" />
+    <link rel="stylesheet" href="./src/scss/main.scss">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="accessibility.skip">
@@ -40,7 +40,8 @@
                 <%- include('/tool-card.ejs', {
                 title: 'JSON Formatter',
                 description: 'Format and validate JSON data.',
-                link: './tool-details/json-formatter.html'
+                link: './tools.html#/item/1',
+                toolId: 1
                 }) %>
             </li>
 
@@ -48,7 +49,8 @@
                 <%- include('/tool-card.ejs', {
                 title: 'UUID Generator',
                 description: 'Generate unique identifiers.',
-                link: './tool-details/uuid-generator.html'
+                link: './tools.html#/item/2',
+                toolId: 2
                 }) %>
             </li>
 
@@ -56,7 +58,8 @@
                 <%- include('/tool-card.ejs', {
                 title: 'Base64 Encoder',
                 description: 'Encode and decode Base64 strings.',
-                link: './tool-details/base64-encoder.html'
+                link: './tools.html#/item/3',
+                toolId: 3
                 }) %>
             </li>
         </ul>
