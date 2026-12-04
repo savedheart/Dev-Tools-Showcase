@@ -1,3 +1,5 @@
+import { setCatalogTranslation, setRequestError, setTranslation } from '../i18n/index.js';
+
 export class DetailsView {
 	constructor(root, service) {
 		this.root = root;
@@ -9,57 +11,66 @@ export class DetailsView {
 
 	showStatus(message, onRetry) {
 		this.content.replaceChildren();
-		this.status.textContent = message;
+		setTranslation(this.status);
+
+		const text = document.createElement('span');
+		if (typeof message === 'string') setTranslation(text, message);
+		else setRequestError(text, message);
+		this.status.append(text);
 
 		if (onRetry) {
-			this.status.append(' ', this.button('Retry', onRetry));
+			this.status.append(' ', this.button('common.retry', onRetry));
 		}
 	}
 
-	button(label, onClick) {
+	button(key, onClick, values) {
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'button button--secondary';
-		button.textContent = label;
+		setTranslation(button, key, values);
 		button.addEventListener('click', onClick);
 		return button;
 	}
 
 	render(tool) {
-		this.status.textContent = '';
+		setTranslation(this.status);
 
 		const title = document.createElement('h1');
 		title.className = 'tool-details__title';
 		title.tabIndex = -1;
-		title.textContent = tool.title;
+		setCatalogTranslation(title, `catalog.${tool.id}.title`, tool.title);
 
 		const description = document.createElement('p');
-		description.textContent = tool.description;
+		setCatalogTranslation(description, `catalog.${tool.id}.description`, tool.description);
 
 		const metadata = document.createElement('p');
-		metadata.textContent = [
-			tool.category?.name || 'Uncategorized',
-			`Difficulty ${tool.difficulty}/3`,
-			tool.publishedAt,
-		].join(' · ');
+		const category = document.createElement('span');
+		if (tool.category) {
+			setCatalogTranslation(category, `category.${tool.category.id}`, tool.category.name);
+		} else {
+			setTranslation(category, 'tool.uncategorized');
+		}
+		const difficulty = document.createElement('span');
+		setTranslation(difficulty, 'tool.difficulty', { difficulty: tool.difficulty });
+		metadata.append(category, ' · ', difficulty, ' · ', tool.publishedAt);
 
-		const likes = this.button(`Like (${tool.likes})`, async () => {
+		const likes = this.button('tool.like', async () => {
 			const previous = tool.likes;
 			likes.disabled = true;
-			likes.textContent = `Like (${previous + 1})`;
-			feedback.textContent = '';
+			setTranslation(likes, 'tool.like', { count: previous + 1 });
+			setTranslation(feedback);
 
 			try {
 				tool = await this.service.setLikes(tool.id, previous + 1);
-				likes.textContent = `Like (${tool.likes})`;
-				feedback.textContent = 'Like saved.';
+				setTranslation(likes, 'tool.like', { count: tool.likes });
+				setTranslation(feedback, 'tool.likeSaved');
 			} catch {
-				likes.textContent = `Like (${previous})`;
-				feedback.textContent = 'Could not save your like. Please try again.';
+				setTranslation(likes, 'tool.like', { count: previous });
+				setTranslation(feedback, 'tool.likeFailed');
 			} finally {
 				likes.disabled = false;
 			}
-		});
+		}, { count: tool.likes });
 
 		const feedback = document.createElement('p');
 		feedback.setAttribute('role', 'status');
@@ -68,19 +79,19 @@ export class DetailsView {
 		const snippet = tool.snippets?.[0];
 		if (snippet) {
 			const heading = document.createElement('h2');
-			heading.textContent = 'JavaScript example';
+			setTranslation(heading, 'tool.example');
 
 			const pre = document.createElement('pre');
 			const code = document.createElement('code');
 			code.textContent = snippet.code;
 			pre.append(code);
 
-			const copy = this.button('Copy example', async () => {
+			const copy = this.button('tool.copy', async () => {
 				try {
 					await navigator.clipboard.writeText(snippet.code);
-					feedback.textContent = 'Example copied.';
+					setTranslation(feedback, 'tool.copied');
 				} catch {
-					feedback.textContent = 'Could not copy. Select the code to copy it manually.';
+					setTranslation(feedback, 'tool.copyFailed');
 				}
 			});
 

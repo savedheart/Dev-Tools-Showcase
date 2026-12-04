@@ -116,7 +116,7 @@
     overflow-wrap: anywhere;
 
     &:empty::before {
-      content: 'Conversion result...';
+      content: attr(data-placeholder);
       color: $color-text-muted;
     }
   }

@@ -1,3 +1,5 @@
+import { setCatalogTranslation, setRequestError, setTranslation } from '../i18n/index.js';
+
 export class ListView {
 	constructor(root, status) {
 		this.root = root;
@@ -7,20 +9,22 @@ export class ListView {
 	renderLoading() {
 		this.root.setAttribute('aria-busy', 'true');
 		this.root.replaceChildren();
-		this.status.textContent = 'Loading tools…';
+		setTranslation(this.status, 'tools.loading');
 	}
 
-	renderError(message, onRetry) {
+	renderError(error, onRetry) {
 		this.root.setAttribute('aria-busy', 'false');
 		this.root.replaceChildren();
-		this.status.textContent = `${message} `;
+		setTranslation(this.status);
+		const message = document.createElement('span');
+		setRequestError(message, error);
 
 		const retry = document.createElement('button');
 		retry.type = 'button';
 		retry.className = 'button button--secondary';
-		retry.textContent = 'Retry';
+		setTranslation(retry, 'common.retry');
 		retry.addEventListener('click', onRetry);
-		this.status.append(retry);
+		this.status.append(message, ' ', retry);
 	}
 
 	renderItems(items) {
@@ -33,18 +37,19 @@ export class ListView {
 
 			const title = document.createElement('h3');
 			title.className = 'tool-card__title';
-			title.textContent = tool.title;
+			setCatalogTranslation(title, `catalog.${tool.id}.title`, tool.title);
 
 			const description = document.createElement('p');
 			description.className = 'tool-card__description';
-			description.textContent = tool.description;
+			setCatalogTranslation(description, `catalog.${tool.id}.description`, tool.description);
 
 			const link = document.createElement('a');
 			link.className = 'tool-card__link button button--primary';
 			link.href = `#/item/${tool.id}`;
-			link.textContent = 'Open';
-			link.dataset.i18n = 'tool.open';
-			link.setAttribute('aria-label', `Open ${tool.title}`);
+			setTranslation(link, 'tool.open');
+			title.id = `catalog-tool-${tool.id}`;
+			link.id = `catalog-open-${tool.id}`;
+			link.setAttribute('aria-labelledby', `${link.id} ${title.id}`);
 
 			card.append(title, description, link);
 			item.append(card);
@@ -53,6 +58,6 @@ export class ListView {
 
 		this.root.replaceChildren(...cards);
 		this.root.setAttribute('aria-busy', 'false');
-		this.status.textContent = items.length ? '' : 'No tools match your search.';
+		setTranslation(this.status, items.length ? null : 'tools.empty');
 	}
 }

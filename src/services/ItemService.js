@@ -45,7 +45,9 @@ export class ItemService {
 			const count = response.headers['x-total-count'];
 			const total = Number(count);
 			if (count == null || !Number.isSafeInteger(total) || total < 0) {
-				throw new Error('The API did not return a valid total count.');
+				const error = new Error('The API did not return a valid total count.');
+				error.code = 'INVALID_TOTAL';
+				throw error;
 			}
 
 			return { items: response.data, total };

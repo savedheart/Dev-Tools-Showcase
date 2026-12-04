@@ -4,7 +4,9 @@ import uk from './uk.json';
 const dictionaries = { en, uk };
 const storageKey = 'devtools.language';
 const switcher = document.querySelector('[data-language]');
-const selector = '[data-i18n], [data-i18n-placeholder]';
+const attributes = ['placeholder', 'aria-label', 'content', 'data-placeholder'];
+const selector = ['[data-i18n]', ...attributes.map(name => `[data-i18n-${name}]`)].join(', ');
+const parameters = new WeakMap();
 
 function savedLanguage() {
     try {
@@ -16,16 +18,56 @@ function savedLanguage() {
 
 let language = savedLanguage();
 
+export function translate(key, values = {}) {
+    const text = dictionaries[language][key];
+    return typeof text === 'string'
+        ? text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match)
+        : undefined;
+}
+
+export function setTranslation(element, key, values) {
+    if (key) {
+        element.dataset.i18n = key;
+        parameters.set(element, values);
+        translateElement(element);
+    } else {
+        delete element.dataset.i18n;
+        parameters.delete(element);
+        element.textContent = '';
+    }
+}
+
+export function setCatalogTranslation(element, key, fallback) {
+    if (en[key] === fallback) {
+        setTranslation(element, key);
+    } else {
+        element.textContent = fallback;
+    }
+}
+
+export function setRequestError(element, error) {
+    const status = error.cause?.response?.status;
+    if (status) {
+        setTranslation(element, 'error.http', { status });
+    } else if (error.cause?.code === 'ECONNABORTED') {
+        setTranslation(element, 'error.timeout');
+    } else if (error.cause) {
+        setTranslation(element, 'error.network');
+    } else {
+        setTranslation(element, error.code === 'INVALID_TOTAL' ? 'error.total' : 'error.generic');
+    }
+}
+
 function translateElement(element) {
-    const dictionary = dictionaries[language];
-    const text = dictionary[element.dataset.i18n];
-    if (typeof text === 'string' && element.textContent !== text) {
+    const values = parameters.get(element);
+    const text = translate(element.dataset.i18n, values);
+    if (text !== undefined && element.textContent !== text) {
         element.textContent = text;
     }
 
-    const placeholder = dictionary[element.dataset.i18nPlaceholder];
-    if (typeof placeholder === 'string') {
-        element.setAttribute('placeholder', placeholder);
+    for (const name of attributes) {
+        const value = translate(element.getAttribute(`data-i18n-${name}`), values);
+        if (value !== undefined) element.setAttribute(name, value);
     }
 }
 
@@ -33,6 +75,7 @@ function translatePage() {
     document.documentElement.lang = language;
     switcher.value = language;
     document.querySelectorAll(selector).forEach(translateElement);
+    document.dispatchEvent(new Event('languagechange'));
 }
 
 switcher.addEventListener('change', () => {
@@ -46,18 +89,3 @@ switcher.addEventListener('change', () => {
 });
 
 translatePage();
-
-// The catalog inserts new cards after its API request completes.
-const catalog = document.querySelector('[data-tool-list]');
-if (catalog) {
-    const observer = new MutationObserver(records => {
-        for (const record of records) {
-            for (const node of record.addedNodes) {
-                if (!(node instanceof Element)) continue;
-                if (node.matches(selector)) translateElement(node);
-                node.querySelectorAll(selector).forEach(translateElement);
-            }
-        }
-    });
-    observer.observe(catalog, { childList: true, subtree: true });
-}

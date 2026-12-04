@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Hash Generator | DevTools</title>
-    <meta name="description" content="Generate SHA-256 hashes from text.">
+    <title data-i18n="page.hash">Hash Generator | DevTools</title>
+    <meta name="description" content="Generate SHA-256 hashes from text." data-i18n-content="meta.hash">
     <link rel="stylesheet" href="../src/scss/main.scss">
 </head>
 <body>
@@ -35,7 +35,7 @@
                             class="hash-generator__textarea"
                             id="hash-input"
                             name="text"
-                            placeholder="Enter text to hash..."
+                            placeholder="Enter text to hash..." data-i18n-placeholder="hash.inputPlaceholder"
                             rows="8"
                             spellcheck="false"
                             required
@@ -89,7 +89,7 @@
                     <textarea
                             class="hash-generator__textarea"
                             id="hash-result"
-                            placeholder="Your hash will appear here..."
+                            placeholder="Your hash will appear here..." data-i18n-placeholder="hash.resultPlaceholder"
                             rows="4"
                             readonly
                             spellcheck="false"

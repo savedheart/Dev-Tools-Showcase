@@ -1,3 +1,5 @@
+import { setRequestError, setTranslation, translate } from '../i18n/index.js';
+
 export class FormView {
 	constructor(form, service) {
 		this.form = form;
@@ -7,6 +9,11 @@ export class FormView {
 		this.status = form.querySelector('[data-form-status]');
 
 		form.addEventListener('submit', event => this.submit(event));
+		document.addEventListener('languagechange', () => {
+			for (const field of this.fields) {
+				if (field.hasAttribute('aria-invalid')) this.validateField(field);
+			}
+		});
 		for (const field of this.fields) {
 			field.addEventListener('input', () => {
 				if (field.hasAttribute('aria-invalid')) this.validateField(field);
@@ -17,25 +24,28 @@ export class FormView {
 	validateField(field) {
 		field.setCustomValidity('');
 		const validity = field.validity;
-		let message = '';
+		let key;
+		let values;
 
 		if (validity.badInput) {
-			message = 'Enter a number.';
+			key = 'form.number';
 		} else if (validity.valueMissing) {
-			message = 'This field is required.';
+			key = 'form.required';
 		} else if (validity.patternMismatch) {
-			message = 'Enter a tool name with at least one non-space character.';
+			key = 'form.name';
 		} else if (validity.rangeUnderflow || validity.rangeOverflow || validity.stepMismatch) {
-			message = 'Enter a whole number from 1 to 3.';
+			key = 'form.range';
 		} else if (field.minLength > 0 && field.value.trim().length < field.minLength) {
-			message = `Enter at least ${field.minLength} characters, excluding outer spaces.`;
+			key = 'form.min';
+			values = { count: field.minLength };
 		} else if (validity.tooLong) {
-			message = `Enter no more than ${field.maxLength} characters.`;
+			key = 'form.max';
+			values = { count: field.maxLength };
 		}
 
-		field.setCustomValidity(message);
+		field.setCustomValidity(translate(key, values) ?? '');
 		const valid = field.checkValidity();
-		document.getElementById(field.getAttribute('aria-describedby')).textContent = message;
+		setTranslation(document.getElementById(field.getAttribute('aria-describedby')), key, values);
 		if (valid) field.removeAttribute('aria-invalid');
 		else field.setAttribute('aria-invalid', 'true');
 
@@ -46,7 +56,7 @@ export class FormView {
 		event.preventDefault();
 		if (this.button.disabled) return;
 
-		this.status.textContent = '';
+		setTranslation(this.status);
 		const invalid = this.fields.filter(field => !this.validateField(field));
 		if (invalid.length) {
 			invalid[0].focus();
@@ -62,14 +72,19 @@ export class FormView {
 
 		this.button.disabled = true;
 		for (const field of this.fields) field.disabled = true;
-		this.status.textContent = 'Sending suggestion…';
+		setTranslation(this.status, 'form.sending');
 
 		try {
 			await this.service.createSuggestion(payload);
 			this.form.reset();
-			this.status.textContent = 'Suggestion sent.';
+			setTranslation(this.status, 'form.sent');
 		} catch (error) {
-			this.status.textContent = `Could not send your suggestion. ${error.message}`;
+			setTranslation(this.status);
+			const summary = document.createElement('span');
+			const reason = document.createElement('span');
+			setTranslation(summary, 'form.failed');
+			setRequestError(reason, error);
+			this.status.append(summary, ' ', reason);
 		} finally {
 			for (const field of this.fields) field.disabled = false;
 			this.button.disabled = false;

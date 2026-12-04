@@ -1,3 +1,5 @@
+import { setTranslation } from '../i18n/index.js';
+
 export class Paginator {
 	constructor(root, onPage) {
 		this.root = root;
@@ -20,6 +22,6 @@ export class Paginator {
 		this.root.hidden = total === 0;
 		this.prev.disabled = page <= 1;
 		this.next.disabled = page >= lastPage;
-		this.label.textContent = `Page ${page} of ${lastPage} · ${total} tools`;
+		setTranslation(this.label, 'tools.pagination', { page, lastPage, total });
 	}
 }

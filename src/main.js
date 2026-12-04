@@ -1,3 +1,4 @@
+import { setCatalogTranslation, setTranslation } from './i18n/index.js';
 import { Paginator } from './components/Paginator.js';
 import { HashRouter } from './router/HashRouter.js';
 import { ItemService, PAGE_SIZE } from './services/ItemService.js';
@@ -59,9 +60,13 @@ function stateFromURL(params, categories) {
 }
 
 function renderCategories(categories) {
-	category.replaceChildren(new Option('All categories', ''));
+	const all = new Option('', '');
+	setTranslation(all, 'tools.allCategories');
+	category.replaceChildren(all);
 	for (const item of categories) {
-		category.add(new Option(item.name, String(item.id)));
+		const option = new Option('', String(item.id));
+		setCatalogTranslation(option, `category.${item.id}`, item.name);
+		category.add(option);
 	}
 }
 
@@ -107,18 +112,18 @@ const router = new HashRouter(async route => {
 		try {
 			await showList(route.params, signal);
 		} catch (error) {
-			if (!signal.aborted) list.renderError(error.message, () => router.resolve());
+			if (!signal.aborted) list.renderError(error, () => router.resolve());
 		}
 		return;
 	}
 
 	details.back.href = lastList;
 	if (route.name === 'notFound') {
-		details.showStatus('Page not found.');
+		details.showStatus('tools.pageMissing');
 		return;
 	}
 
-	details.showStatus('Loading tool…');
+	details.showStatus('tools.toolLoading');
 	try {
 		const tool = await service.getById(route.id, signal);
 		if (!signal.aborted) details.render(tool);
@@ -126,9 +131,9 @@ const router = new HashRouter(async route => {
 		if (signal.aborted) return;
 
 		if (error.cause?.response?.status === 404) {
-			details.showStatus('Tool not found.');
+			details.showStatus('tools.toolMissing');
 		} else {
-			details.showStatus(error.message, () => router.resolve());
+			details.showStatus(error, () => router.resolve());
 		}
 	}
 });

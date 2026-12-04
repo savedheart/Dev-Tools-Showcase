@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tools | DevTools</title>
-    <meta name="description" content="Browse developer tools for formatting, encoding and generating data.">
+    <title data-i18n="page.tools">Tools | DevTools</title>
+    <meta name="description" content="Browse developer tools for formatting, encoding and generating data." data-i18n-content="meta.tools">
     <link rel="stylesheet" href="./src/scss/main.scss">
 </head>
 <body>
@@ -21,7 +21,7 @@
                 All Tools
             </h1>
 
-            <p class="tools__description">
+            <p class="tools__description" data-i18n="tools.description">
                 Choose a tool from the list below.
             </p>
 
@@ -50,7 +50,7 @@
 
                 <label for="tool-category" data-i18n="tools.text3">Filter by category</label>
                 <select id="tool-category" class="input">
-                    <option value="">All categories</option>
+                    <option value="" data-i18n="tools.allCategories">All categories</option>
                 </select>
 
                 <label for="tool-sort" data-i18n="tools.sort">Sort by</label>
@@ -70,7 +70,7 @@
                 <p class="tools__status" data-list-status role="status"></p>
                 <ul class="tools__list" data-tool-list></ul>
 
-                <nav class="tools__pagination" aria-label="Catalog pages" data-pagination hidden>
+                <nav class="tools__pagination" aria-label="Catalog pages" data-i18n-aria-label="tools.pagesLabel" data-pagination hidden>
                     <button class="button button--secondary" type="button" data-prev data-i18n="tools.prev">Prev</button>
                     <span data-page-label aria-live="polite"></span>
                     <button class="button button--secondary" type="button" data-next data-i18n="tools.next">Next</button>
@@ -78,7 +78,7 @@
             </section>
         </section>
 
-        <section class="tool-details" aria-label="Tool details" data-details-screen hidden>
+        <section class="tool-details" aria-label="Tool details" data-i18n-aria-label="tools.detailsLabel" data-details-screen hidden>
             <a class="button button--secondary" href="#/list" data-back data-i18n="tools.back">Back to tools</a>
             <p class="tools__status" data-details-status role="status"></p>
             <div class="tool-details__content" data-details-content></div>
