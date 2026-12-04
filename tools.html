@@ -53,12 +53,12 @@
                     <option value="">All categories</option>
                 </select>
 
-                <label for="tool-sort">Sort by</label>
+                <label for="tool-sort" data-i18n="tools.sort">Sort by</label>
                 <select id="tool-sort" class="input">
-                    <option value="publishedAt:desc">Newest</option>
-                    <option value="likes:desc">Most liked</option>
-                    <option value="difficulty:asc">Easiest first</option>
-                    <option value="title:asc">Name A–Z</option>
+                    <option value="publishedAt:desc" data-i18n="tools.newest">Newest</option>
+                    <option value="likes:desc" data-i18n="tools.mostLiked">Most liked</option>
+                    <option value="difficulty:asc" data-i18n="tools.easiest">Easiest first</option>
+                    <option value="title:asc" data-i18n="tools.byName">Name A–Z</option>
                 </select>
             </aside>
 
@@ -71,15 +71,15 @@
                 <ul class="tools__list" data-tool-list></ul>
 
                 <nav class="tools__pagination" aria-label="Catalog pages" data-pagination hidden>
-                    <button class="button button--secondary" type="button" data-prev>Prev</button>
+                    <button class="button button--secondary" type="button" data-prev data-i18n="tools.prev">Prev</button>
                     <span data-page-label aria-live="polite"></span>
-                    <button class="button button--secondary" type="button" data-next>Next</button>
+                    <button class="button button--secondary" type="button" data-next data-i18n="tools.next">Next</button>
                 </nav>
             </section>
         </section>
 
         <section class="tool-details" aria-label="Tool details" data-details-screen hidden>
-            <a class="button button--secondary" href="#/list" data-back>Back to tools</a>
+            <a class="button button--secondary" href="#/list" data-back data-i18n="tools.back">Back to tools</a>
             <p class="tools__status" data-details-status role="status"></p>
             <div class="tool-details__content" data-details-content></div>
         </section>
