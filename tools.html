@@ -15,8 +15,8 @@
 
     <%- include('/header.ejs', { active: 'tools', prefix: './' }) %>
 
-    <main id="main">
-        <section class="tools" aria-labelledby="tools-title">
+    <main id="main" tabindex="-1">
+        <section class="tools" aria-labelledby="tools-title" data-list-screen>
             <h1 class="tools__title" id="tools-title" data-i18n="tools.title">
                 All Tools
             </h1>
@@ -25,49 +25,41 @@
                 Choose a tool from the list below.
             </p>
 
-            <form class="tools__search" role="search" action="./tools.html" method="get">
-                <label class="visually-hidden" for="tool-search" data-i18n="tools.text1">Search tools</label>
+            <form class="tools__search" role="search" data-search>
+                <label class="visually-hidden" for="tool-search" data-i18n="tools.text1">
+                    Search tools
+                </label>
                 <input
-                    class="tools__search-input input"
-                    type="search"
-                    id="tool-search"
-                    name="search"
-                    placeholder="Search tools..."
-                    data-i18n-placeholder="tools.search"
+                        class="tools__search-input input"
+                        id="tool-search"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="Search tools..."
+                        data-i18n-placeholder="tools.search"
                 >
-                <button class="tools__search-button" type="submit" data-i18n="tools.text2">
+                <button class="button button--primary" type="submit" data-i18n="tools.text2">
                     Search
                 </button>
             </form>
 
-            <aside class="tools__filters" aria-labelledby="filters-title">
-                <h2 id="filters-title" class="visually-hidden" data-i18n="tools.filters">
+            <aside class="tools__controls" aria-labelledby="filters-title">
+                <h2 class="visually-hidden" id="filters-title" data-i18n="tools.filters">
                     Categories
                 </h2>
 
-                <fieldset class="tools__categories">
-                    <legend class="visually-hidden" data-i18n="tools.text3">Filter by category</legend>
+                <label for="tool-category" data-i18n="tools.text3">Filter by category</label>
+                <select id="tool-category" class="input">
+                    <option value="">All categories</option>
+                </select>
 
-                    <label>
-                        <input type="radio" name="category" value="all" checked>
-                        All
-                    </label>
-
-                    <label>
-                        <input type="radio" name="category" value="formatters">
-                        Formatters
-                    </label>
-
-                    <label>
-                        <input type="radio" name="category" value="generators">
-                        Generators
-                    </label>
-
-                    <label>
-                        <input type="radio" name="category" value="encoders">
-                        Encoders
-                    </label>
-                </fieldset>
+                <label for="tool-sort">Sort by</label>
+                <select id="tool-sort" class="input">
+                    <option value="publishedAt:desc">Newest</option>
+                    <option value="likes:desc">Most liked</option>
+                    <option value="difficulty:asc">Easiest first</option>
+                    <option value="title:asc">Name A–Z</option>
+                </select>
             </aside>
 
             <section class="tools__catalog" aria-labelledby="catalog-title">
@@ -75,59 +67,26 @@
                     Available Tools
                 </h2>
 
-                <ul class="tools__list">
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'JSON Formatter',
-                        description: 'Format and validate JSON data.',
-                        link: './tool-details/json-formatter.html'
-                        }) %>
-                    </li>
+                <p class="tools__status" data-list-status role="status"></p>
+                <ul class="tools__list" data-tool-list></ul>
 
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'UUID Generator',
-                        description: 'Generate unique identifiers.',
-                        link: './tool-details/uuid-generator.html'
-                        }) %>
-                    </li>
-
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'Base64 Encoder',
-                        description: 'Encode and decode Base64 strings.',
-                        link: './tool-details/base64-encoder.html'
-                        }) %>
-                    </li>
-
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'Regex Tester',
-                        description: 'Test regular expressions.',
-                        link: './tool-details/regex-tester.html'
-                        }) %>
-                    </li>
-
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'Timestamp Converter',
-                        description: 'Convert Unix timestamps.',
-                        link: './tool-details/timestamp-converter.html'
-                        }) %>
-                    </li>
-
-                    <li class="tools__item">
-                        <%- include('/tool-card.ejs', {
-                        title: 'Hash Generator',
-                        description: 'Create a text hash.',
-                        link: './tool-details/hash-generator.html'
-                        }) %>
-                    </li>
-                </ul>
+                <nav class="tools__pagination" aria-label="Catalog pages" data-pagination hidden>
+                    <button class="button button--secondary" type="button" data-prev>Prev</button>
+                    <span data-page-label aria-live="polite"></span>
+                    <button class="button button--secondary" type="button" data-next>Next</button>
+                </nav>
             </section>
+        </section>
+
+        <section class="tool-details" aria-label="Tool details" data-details-screen hidden>
+            <a class="button button--secondary" href="#/list" data-back>Back to tools</a>
+            <p class="tools__status" data-details-status role="status"></p>
+            <div class="tool-details__content" data-details-content></div>
         </section>
     </main>
 
     <%- include('/footer.ejs') %>
+    <script type="module" src="./src/main.js"></script>
+
 </body>
 </html>
