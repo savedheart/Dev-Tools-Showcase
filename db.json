@@ -1,0 +1,445 @@
+{
+  "tools": [
+    {
+      "id": 1,
+      "categoryId": 1,
+      "title": "JSON Formatter",
+      "description": "Indent and validate JSON data.",
+      "likes": 7,
+      "difficulty": 2,
+      "publishedAt": "2026-01-01"
+    },
+    {
+      "id": 2,
+      "categoryId": 2,
+      "title": "UUID Generator",
+      "description": "Generate a random version 4 UUID.",
+      "likes": 14,
+      "difficulty": 3,
+      "publishedAt": "2026-01-02"
+    },
+    {
+      "id": 3,
+      "categoryId": 3,
+      "title": "Base64 Encoder",
+      "description": "Encode ASCII text as Base64.",
+      "likes": 21,
+      "difficulty": 1,
+      "publishedAt": "2026-01-03"
+    },
+    {
+      "id": 4,
+      "categoryId": 4,
+      "title": "Regex Tester",
+      "description": "Find matches for a JavaScript regular expression.",
+      "likes": 28,
+      "difficulty": 2,
+      "publishedAt": "2026-01-04"
+    },
+    {
+      "id": 5,
+      "categoryId": 4,
+      "title": "Timestamp Converter",
+      "description": "Convert Unix seconds to an ISO date.",
+      "likes": 35,
+      "difficulty": 3,
+      "publishedAt": "2026-01-05"
+    },
+    {
+      "id": 6,
+      "categoryId": 2,
+      "title": "Hash Generator",
+      "description": "Compute a SHA-256 digest of text.",
+      "likes": 1,
+      "difficulty": 1,
+      "publishedAt": "2026-01-06"
+    },
+    {
+      "id": 7,
+      "categoryId": 1,
+      "title": "JSON Minifier",
+      "description": "Remove unnecessary whitespace from JSON.",
+      "likes": 8,
+      "difficulty": 2,
+      "publishedAt": "2026-01-07"
+    },
+    {
+      "id": 8,
+      "categoryId": 1,
+      "title": "Number Formatter",
+      "description": "Format a number with locale separators.",
+      "likes": 15,
+      "difficulty": 3,
+      "publishedAt": "2026-01-08"
+    },
+    {
+      "id": 9,
+      "categoryId": 1,
+      "title": "Date Formatter",
+      "description": "Display a date in a readable UTC format.",
+      "likes": 22,
+      "difficulty": 1,
+      "publishedAt": "2026-01-09"
+    },
+    {
+      "id": 10,
+      "categoryId": 1,
+      "title": "Currency Formatter",
+      "description": "Display a value in US dollars.",
+      "likes": 29,
+      "difficulty": 2,
+      "publishedAt": "2026-01-10"
+    },
+    {
+      "id": 11,
+      "categoryId": 1,
+      "title": "List Formatter",
+      "description": "Join words as a natural-language list.",
+      "likes": 36,
+      "difficulty": 3,
+      "publishedAt": "2026-01-11"
+    },
+    {
+      "id": 12,
+      "categoryId": 1,
+      "title": "Whitespace Cleaner",
+      "description": "Collapse repeated whitespace to one space.",
+      "likes": 2,
+      "difficulty": 1,
+      "publishedAt": "2026-01-12"
+    },
+    {
+      "id": 13,
+      "categoryId": 1,
+      "title": "Case Converter",
+      "description": "Convert text to uppercase.",
+      "likes": 9,
+      "difficulty": 2,
+      "publishedAt": "2026-01-13"
+    },
+    {
+      "id": 14,
+      "categoryId": 2,
+      "title": "Random Bytes",
+      "description": "Generate eight random bytes.",
+      "likes": 16,
+      "difficulty": 3,
+      "publishedAt": "2026-01-14"
+    },
+    {
+      "id": 15,
+      "categoryId": 2,
+      "title": "HEX Color Generator",
+      "description": "Generate a random CSS hex color.",
+      "likes": 23,
+      "difficulty": 1,
+      "publishedAt": "2026-01-15"
+    },
+    {
+      "id": 16,
+      "categoryId": 2,
+      "title": "Slug Generator",
+      "description": "Create a URL slug from an English title.",
+      "likes": 30,
+      "difficulty": 2,
+      "publishedAt": "2026-01-16"
+    },
+    {
+      "id": 17,
+      "categoryId": 2,
+      "title": "Number Range Generator",
+      "description": "Create an array of consecutive numbers.",
+      "likes": 37,
+      "difficulty": 3,
+      "publishedAt": "2026-01-17"
+    },
+    {
+      "id": 18,
+      "categoryId": 2,
+      "title": "Query String Builder",
+      "description": "Build an encoded URL query.",
+      "likes": 3,
+      "difficulty": 1,
+      "publishedAt": "2026-01-18"
+    },
+    {
+      "id": 19,
+      "categoryId": 2,
+      "title": "Repeating Text Generator",
+      "description": "Repeat a string a specified number of times.",
+      "likes": 10,
+      "difficulty": 2,
+      "publishedAt": "2026-01-19"
+    },
+    {
+      "id": 20,
+      "categoryId": 3,
+      "title": "Base64 Decoder",
+      "description": "Decode Base64 into ASCII text.",
+      "likes": 17,
+      "difficulty": 3,
+      "publishedAt": "2026-01-20"
+    },
+    {
+      "id": 21,
+      "categoryId": 3,
+      "title": "URL Component Encoder",
+      "description": "Escape a value for a URL component.",
+      "likes": 24,
+      "difficulty": 1,
+      "publishedAt": "2026-01-21"
+    },
+    {
+      "id": 22,
+      "categoryId": 3,
+      "title": "URL Component Decoder",
+      "description": "Decode percent-escaped characters.",
+      "likes": 31,
+      "difficulty": 2,
+      "publishedAt": "2026-01-22"
+    },
+    {
+      "id": 23,
+      "categoryId": 3,
+      "title": "UTF-8 Encoder",
+      "description": "Convert a string to UTF-8 bytes.",
+      "likes": 38,
+      "difficulty": 3,
+      "publishedAt": "2026-01-23"
+    },
+    {
+      "id": 24,
+      "categoryId": 3,
+      "title": "UTF-8 Decoder",
+      "description": "Convert UTF-8 bytes back to a string.",
+      "likes": 4,
+      "difficulty": 1,
+      "publishedAt": "2026-01-24"
+    },
+    {
+      "id": 25,
+      "categoryId": 3,
+      "title": "Hex Encoder",
+      "description": "Represent bytes as a hexadecimal string.",
+      "likes": 11,
+      "difficulty": 2,
+      "publishedAt": "2026-01-25"
+    },
+    {
+      "id": 26,
+      "categoryId": 4,
+      "title": "Word Counter",
+      "description": "Count whitespace-separated words in a string.",
+      "likes": 18,
+      "difficulty": 3,
+      "publishedAt": "2026-01-26"
+    },
+    {
+      "id": 27,
+      "categoryId": 4,
+      "title": "Line Counter",
+      "description": "Count lines in a text sample.",
+      "likes": 25,
+      "difficulty": 1,
+      "publishedAt": "2026-01-27"
+    },
+    {
+      "id": 28,
+      "categoryId": 4,
+      "title": "Array Deduplicator",
+      "description": "Remove duplicate values from an array.",
+      "likes": 32,
+      "difficulty": 2,
+      "publishedAt": "2026-01-28"
+    },
+    {
+      "id": 29,
+      "categoryId": 4,
+      "title": "JSON Key Inspector",
+      "description": "List the keys of a JSON object.",
+      "likes": 39,
+      "difficulty": 3,
+      "publishedAt": "2026-01-29"
+    },
+    {
+      "id": 30,
+      "categoryId": 4,
+      "title": "URL Parser",
+      "description": "Extract the hostname from an absolute URL.",
+      "likes": 5,
+      "difficulty": 1,
+      "publishedAt": "2026-01-30"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Formatters"
+    },
+    {
+      "id": 2,
+      "name": "Generators"
+    },
+    {
+      "id": 3,
+      "name": "Encoders"
+    },
+    {
+      "id": 4,
+      "name": "Utilities"
+    }
+  ],
+  "snippets": [
+    {
+      "id": 1,
+      "toolId": 1,
+      "code": "JSON.stringify(JSON.parse('{\"ok\":true}'), null, 2)"
+    },
+    {
+      "id": 2,
+      "toolId": 2,
+      "code": "crypto.randomUUID()"
+    },
+    {
+      "id": 3,
+      "toolId": 3,
+      "code": "btoa('Hello')"
+    },
+    {
+      "id": 4,
+      "toolId": 4,
+      "code": "Array.from('A1 B2'.matchAll(/[A-Z]\\d/g))"
+    },
+    {
+      "id": 5,
+      "toolId": 5,
+      "code": "new Date(1700000000 * 1000).toISOString()"
+    },
+    {
+      "id": 6,
+      "toolId": 6,
+      "code": "await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hello'))"
+    },
+    {
+      "id": 7,
+      "toolId": 7,
+      "code": "JSON.stringify(JSON.parse('{ \"ok\": true }'))"
+    },
+    {
+      "id": 8,
+      "toolId": 8,
+      "code": "new Intl.NumberFormat('en-US').format(1234567)"
+    },
+    {
+      "id": 9,
+      "toolId": 9,
+      "code": "new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(0))"
+    },
+    {
+      "id": 10,
+      "toolId": 10,
+      "code": "new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(42)"
+    },
+    {
+      "id": 11,
+      "toolId": 11,
+      "code": "new Intl.ListFormat('en').format(['red', 'green', 'blue'])"
+    },
+    {
+      "id": 12,
+      "toolId": 12,
+      "code": "'one   two'.replace(/\\s+/g, ' ').trim()"
+    },
+    {
+      "id": 13,
+      "toolId": 13,
+      "code": "'hello'.toUpperCase()"
+    },
+    {
+      "id": 14,
+      "toolId": 14,
+      "code": "crypto.getRandomValues(new Uint8Array(8))"
+    },
+    {
+      "id": 15,
+      "toolId": 15,
+      "code": "'#' + Array.from(crypto.getRandomValues(new Uint8Array(3)), x => x.toString(16).padStart(2, '0')).join('')"
+    },
+    {
+      "id": 16,
+      "toolId": 16,
+      "code": "'Hello World!'.toLowerCase().match(/[a-z0-9]+/g).join('-')"
+    },
+    {
+      "id": 17,
+      "toolId": 17,
+      "code": "Array.from({ length: 5 }, (_, index) => index + 1)"
+    },
+    {
+      "id": 18,
+      "toolId": 18,
+      "code": "new URLSearchParams({ q: 'web tools', page: 2 }).toString()"
+    },
+    {
+      "id": 19,
+      "toolId": 19,
+      "code": "'abc '.repeat(3).trim()"
+    },
+    {
+      "id": 20,
+      "toolId": 20,
+      "code": "atob('SGVsbG8=')"
+    },
+    {
+      "id": 21,
+      "toolId": 21,
+      "code": "encodeURIComponent('web tools & API')"
+    },
+    {
+      "id": 22,
+      "toolId": 22,
+      "code": "decodeURIComponent('web%20tools')"
+    },
+    {
+      "id": 23,
+      "toolId": 23,
+      "code": "new TextEncoder().encode('Hello')"
+    },
+    {
+      "id": 24,
+      "toolId": 24,
+      "code": "new TextDecoder().decode(Uint8Array.of(72, 105))"
+    },
+    {
+      "id": 25,
+      "toolId": 25,
+      "code": "Array.from([72, 105], x => x.toString(16).padStart(2, '0')).join('')"
+    },
+    {
+      "id": 26,
+      "toolId": 26,
+      "code": "'one two three'.trim().split(/\\s+/).filter(Boolean).length"
+    },
+    {
+      "id": 27,
+      "toolId": 27,
+      "code": "'first\\nsecond'.split(/\\r?\\n/).length"
+    },
+    {
+      "id": 28,
+      "toolId": 28,
+      "code": "Array.from(new Set(['a', 'b', 'a']))"
+    },
+    {
+      "id": 29,
+      "toolId": 29,
+      "code": "Object.keys(JSON.parse('{\"name\":\"DevTools\",\"active\":true}'))"
+    },
+    {
+      "id": 30,
+      "toolId": 30,
+      "code": "new URL('https://example.com/tools?q=json').hostname"
+    }
+  ],
+  "suggestions": []
+}
