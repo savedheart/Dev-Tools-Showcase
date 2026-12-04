@@ -79,3 +79,25 @@
     }
   }
 }
+
+.tools {
+  &__controls,
+  &__pagination {
+    @include flex(row, flex-start, center, space(3));
+    flex-wrap: wrap;
+    margin-block: space(4);
+  }
+
+  &__pagination[hidden] {
+    display: none;
+  }
+
+  &__pagination button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  &__status:not(:empty) {
+    margin-block: space(4);
+  }
+}
