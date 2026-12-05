@@ -147,6 +147,7 @@
     "meta.tools": "Browse developer tools for formatting, encoding and generating data.",
     "meta.uuid": "Generate random UUID v4 identifiers.",
     "nav.about": "About",
+    "nav.closeMenu": "Close navigation menu",
     "nav.home": "Home",
     "nav.label": "Main navigation",
     "nav.openMenu": "Open navigation menu",
