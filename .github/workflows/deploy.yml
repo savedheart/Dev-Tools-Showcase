@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -17,6 +18,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -39,6 +42,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          name: ${{ env.PAGES_ARTIFACT }}
+
+      - name: Wait for Pages artifact registration
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$PAGES_ARTIFACT"
+          for attempt in {1..12}; do
+            if artifact_id=$(gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id') && [[ -n "$artifact_id" ]]; then
+              exit 0
+            fi
+            if [[ "$attempt" -lt 12 ]]; then sleep 5; fi
+          done
+
+          echo "::error::GitHub did not register the Pages artifact in time."
+          exit 1
 
       - uses: actions/deploy-pages@v5
         id: deploy
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
