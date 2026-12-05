@@ -4,6 +4,22 @@
             DevTools
         </a>
 
+        <label>
+            <span class="visually-hidden" data-i18n="language.label">Language</span>
+            <select class="input" data-language>
+                <option value="en" lang="en">English</option>
+                <option value="uk" lang="uk">Українська</option>
+            </select>
+        </label>
+
+        <button class="header__burger"
+                type="button"
+                aria-label="Open navigation menu" data-i18n-aria-label="nav.openMenu"
+                aria-controls="mobile-navigation"
+                aria-expanded="false">
+            <span aria-hidden="true">&#9776;</span>
+        </button>
+
         <nav class="nav" id="mobile-navigation" aria-label="Main navigation" data-i18n-aria-label="nav.label">
             <ul class="nav__list">
                 <li class="nav__item">
@@ -31,22 +47,7 @@
                 </li>
             </ul>
         </nav>
-
-        <label>
-            <span class="visually-hidden" data-i18n="language.label">Language</span>
-            <select class="input" data-language>
-                <option value="en" lang="en">English</option>
-                <option value="uk" lang="uk">Українська</option>
-            </select>
-        </label>
-
-        <button class="header__burger"
-                type="button"
-                aria-label="Open navigation menu" data-i18n-aria-label="nav.openMenu"
-                aria-controls="mobile-navigation"
-                aria-expanded="false">
-            <span aria-hidden="true">&#9776;</span>
-        </button>
     </div>
 </header>
 <script type="module" src="/src/i18n/index.js"></script>
+<script type="module" src="/src/components/mobileNavigation.js"></script>
